@@ -1,0 +1,52 @@
+{
+  "rules": [
+    {
+      "id": "oms.javascript.security.dynamic-eval",
+      "languages": ["javascript", "typescript"],
+      "message": "Dynamic code evaluation can execute attacker-controlled JavaScript.",
+      "metadata": {
+        "cwe": ["CWE-95"],
+        "shortDescription": "Dynamic JavaScript evaluation"
+      },
+      "patterns": [
+        { "pattern": "eval($EXPRESSION)" }
+      ],
+      "severity": "ERROR"
+    },
+    {
+      "id": "oms.javascript.security.untrusted-command-exec",
+      "languages": ["javascript", "typescript"],
+      "message": "HTTP request data reaches a shell command execution sink.",
+      "metadata": {
+        "cwe": ["CWE-78"],
+        "shortDescription": "Untrusted data in shell command"
+      },
+      "mode": "taint",
+      "pattern-sources": [
+        {
+          "patterns": [
+            {
+              "pattern-either": [
+                { "pattern": "$REQUEST.query.$KEY" },
+                { "pattern": "$REQUEST.body.$KEY" },
+                { "pattern": "$REQUEST.params.$KEY" }
+              ]
+            },
+            {
+              "pattern-inside": "function $HANDLER($REQUEST, $RESPONSE, ...) { ... }"
+            }
+          ]
+        }
+      ],
+      "pattern-sinks": [
+        {
+          "pattern-either": [
+            { "pattern": "child_process.exec($COMMAND, ...)" },
+            { "pattern": "$CHILD_PROCESS.exec($COMMAND, ...)" }
+          ]
+        }
+      ],
+      "severity": "ERROR"
+    }
+  ]
+}

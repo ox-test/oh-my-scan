@@ -1,0 +1,33 @@
+{
+  "manifestVersion": 1,
+  "rulesetVersion": "1.0.0",
+  "supportedOpenGrep": {
+    "minimum": "2.1.0",
+    "maximumExclusive": "3.0.0"
+  },
+  "coverage": {
+    "languages": ["javascript", "typescript"],
+    "cwes": ["CWE-78", "CWE-95"],
+    "summary": "MVP coverage detects direct dynamic JavaScript evaluation and request-data-to-shell-command flows. It is intentionally not a complete JavaScript or TypeScript security ruleset."
+  },
+  "ruleFiles": [
+    {
+      "path": "config/javascript-security.yaml",
+      "sha256": "6edb497547d0e7050568b0fb754c022efe1905745cb7378ecbd712eef9e15b64"
+    }
+  ],
+  "ignoreFile": {
+    "path": "scan.ignore",
+    "sha256": "e872b31745e722edd708d82ae9d66b040438c83fb6a3738c57c3a756a2db74dc"
+  },
+  "postprocessorFile": {
+    "path": "postprocess-opengrep-sarif.mjs",
+    "sha256": "03ef22befefe29ba9e1a9688489062878a39cac68a892ebde640b0c81a831097"
+  },
+  "testFiles": [
+    {
+      "path": "tests/javascript-security.js",
+      "sha256": "a71038fce9718d35512b56a38619c27d14b8a34ab1ccd3842eea7fe2bc75ef88"
+    }
+  ]
+}
